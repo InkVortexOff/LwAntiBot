@@ -1,0 +1,28 @@
+name: LwAntiBot
+version: '${project.version}'
+main: ru.decryptovsky.lwantibot.LwAntiBot
+api-version: '1.21'
+authors: [decryptovsky]
+softdepend: [ProtocolLib]
+description: Защита от ботов, флуда входа и пинг-спама
+author: InkVortexOff
+
+commands:
+  lwab:
+    description: Управление LwAntiBot
+    usage: /lwab help
+    aliases: [ab]
+
+permissions:
+  lwab.admin:
+    description: Все команды LwAntiBot
+    default: op
+  lwab.captcha.bypass:
+    description: Не проходить ежечасную капчу
+    default: false
+  lwab.brand.bypass:
+    description: Не проверять client brand
+    default: op
+  lwab.limits.bypass:
+    description: Не ограничивать частоту пакетов
+    default: op

@@ -1,0 +1,142 @@
+protocol:
+  enabled: true
+  handshake:
+    min-version: 0
+    max-version: 2000
+    max-hostname-length: 255
+    allow-empty-hostname: true
+  nickname:
+    enabled: false
+    pattern: "^[A-Za-z0-9_]{3,16}$"
+  brand:
+    early: true
+  settings-packet:
+    enabled: false
+    timeout-ticks: 200
+  packet-limits:
+    enabled: false
+    limits:
+      movement: 60
+      animation: 30
+      inventory: 40
+      chat: 12
+      tab-complete: 10
+    kick-after-violations: 40
+  status:
+    global-limit-per-second: 200
+
+storage:
+  type: sqlite
+  table-prefix: "lwab_"
+  mysql:
+    host: localhost
+    port: 3306
+    database: minecraft
+    user: root
+    password: ""
+
+motd-check:
+  enabled: false
+  window-seconds: 300
+  trust-minutes: 1440
+
+client-brand:
+  enabled: true
+  mode: blacklist
+  allow-empty: true
+  ban: false
+  blacklist:
+    - impact
+    - wurst
+    - meteor
+    - liquidbounce
+    - rusherhack
+    - astolfo
+    - novoline
+    - sigma
+  whitelist:
+    - vanilla
+    - fabric
+    - forge
+    - neoforge
+    - lunarclient
+    - badlion
+    - labymod
+    - tlauncher
+
+console-filter:
+  enabled: true
+  patterns:
+    - "Disconnecting /"
+    - "lost connection"
+    - "handshake"
+    - "com.mojang.authlib"
+
+settings:
+  debug: false
+  performance:
+    ip-cache-size: 16384
+
+  queue:
+    max-joins-per-second: 5
+    retry-seconds: 5
+
+  per-ip:
+    max-connections: 3
+
+  reconnect:
+    cooldown-seconds: 10
+
+  bans:
+    violations-before-ban: 1
+    durations-seconds: [60, 3600, 86400]
+    kick-same-ip: true
+
+  captcha:
+    enabled: true
+    interval-minutes: 60
+    timeout-seconds: 30
+    max-closes: 3
+    size: 27
+    green-slot: -1
+    item-green: GREEN_STAINED_GLASS_PANE
+    item-red: RED_STAINED_GLASS_PANE
+    title: "<gradient:#34D399:#22D3EE><bold>Проверка на бота</bold></gradient>"
+
+  ping:
+    enabled: true
+    per-ip-per-minute: 30
+    global-per-second: 100
+    busy-motd: "Слишком много запросов"
+
+messages:
+  prefix: "<gray>⎰ <gradient:#34D399:#22D3EE><bold>LwAntiBot</bold></gradient> <gray>⎱</gray> "
+  kick-busy: "<red>● Сервер перегружен. Попробуй через <white><time></white>."
+  kick-ip-limit: "<red>● Слишком много подключений с твоего IP."
+  kick-cooldown: "<red>● Подожди <white><time></white> перед повторным входом."
+  kick-banned: "<red>● Доступ заблокирован: <white><time></white>"
+  kick-captcha-failed: "<red>● Проверка не пройдена."
+  kick-protocol: "<red>● Неподдерживаемая версия клиента."
+  kick-hostname: "<red>● Некорректный адрес сервера."
+  kick-nickname: "<red>● Недопустимый никнейм."
+  kick-settings: "<red>● Клиент не отправил настройки. Зайди с обычного клиента."
+  kick-packet-limit: "<red>● Превышен лимит пакетов."
+  kick-motd: "<red>● Обнови список серверов и зайди снова."
+  kick-brand: "<red>● Клиент <white><brand></white> запрещён на сервере."
+  kick-captcha-timeout: "<red>● Время проверки вышло."
+  captcha-success: "<green>● Проверка пройдена, добро пожаловать!"
+  captcha-blocked-chat: "<red>● Сначала пройди проверку."
+  reload: "<green>● Конфигурация перезагружена."
+  status-header: "<dark_gray>─── <gradient:#34D399:#22D3EE><bold>LwAntiBot</bold></gradient> ───"
+  status-connections: "<gray>● Активных подключений: <white><count></white>"
+  status-bans: "<gray>● Активных банов: <white><count></white>"
+  status-captchas: "<gray>● На проверке: <white><count></white>"
+  status-pings: "<gray>● Пингов в секунду: <white><count></white>"
+  protocol-missing: "<red>● ProtocolLib не установлен или пакетный модуль выключен."
+  protocol-active: "<green>● Пакетный модуль активен."
+  protocol-drops: "<gray>● Отсечено: всего <white><count></white> (соединения <white><handshake></white>, пакеты <white><packets></white>, brand <white><brand></white>, статусы <white><status></white>)"
+  status-protocol: "<gray>● Пакетный модуль: всего <white><count></white> (соединения <white><handshake></white>, пакеты <white><packets></white>, brand <white><brand></white>)"
+  unban-success: "<green>● IP <white><ip></white> разбанен."
+  unban-missing: "<red>● IP <white><ip></white> не в бане."
+  no-permission: "<red>● Недостаточно прав."
+  usage: "<gray>● <white>/lwab status</white>, <white>/lwab protocol</white>, <white>/lwab reload</white>, <white>/lwab unban <ip></white>"
